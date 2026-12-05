@@ -214,6 +214,7 @@ class Window(Gtk.ApplicationWindow):
         self.updating = False
         self._cfg_timer = 0
         self._key_timer = 0
+        self._link_ok = None
 
         provider = Gtk.CssProvider()
         provider.load_from_data(CSS.encode("utf-8"))
@@ -263,6 +264,10 @@ class Window(Gtk.ApplicationWindow):
         main.append(self.status)
 
         GLib.idle_add(self.reload_all)
+        self.battery_chip.set_tooltip_text(
+            "Read directly from the mouse firmware (protocol A bytes 8/9). "
+            "Steady red LED means charging; it is not a battery level.")
+        GLib.timeout_add_seconds(3, self.poll)
 
     # ---- sidebar -----------------------------------------------------------
 
@@ -289,10 +294,6 @@ class Window(Gtk.ApplicationWindow):
         space.set_vexpand(True)
         side.append(space)
 
-        refresh = Gtk.Button(label="Refresh device")
-        refresh.add_css_class("accent")
-        refresh.connect("clicked", lambda *_: self.reload_all())
-        side.append(refresh)
         reset = Gtk.Button(label="Reset all defaults")
         reset.connect("clicked", lambda *_: self.reset_all())
         side.append(reset)
@@ -302,14 +303,15 @@ class Window(Gtk.ApplicationWindow):
     def set_status(self, text):
         self.status.set_text(text)
 
-    def with_device(self, action, done):
+    def with_device(self, action, done=None):
         try:
             with ajazz.Device() as dev:
                 result = action(dev)
-        except (RuntimeError, ValueError, OSError) as exc:
+        except (RuntimeError, ValueError, OSError, SystemExit) as exc:
             self.set_status(str(exc))
             return None
-        self.set_status(done)
+        if done:
+            self.set_status(done)
         return result
 
     # ---- reload ------------------------------------------------------------
@@ -320,11 +322,17 @@ class Window(Gtk.ApplicationWindow):
         self.refresh_keys()
         return False
 
-    def refresh_info(self):
+    def poll(self):
+        self.refresh_info(quiet=True)
+        return True
+
+    def refresh_info(self, quiet=False):
         def read(dev):
             level, charging = dev.battery()
-            battery = ("-" if level is None
-                       else f"{level}% {'charging' if charging else 'discharging'}")
+            if charging:
+                battery = "Charging"
+            else:
+                battery = "-" if level is None else f"{level}%"
             link = dev.connection()
             wired = dev.wired
             if wired:
@@ -340,21 +348,25 @@ class Window(Gtk.ApplicationWindow):
                 "firmware": dev.firmware() or "unknown",
                 "version": dev.version() or "unknown",
                 "battery": battery,
+                "battery_chip": ("Charging" if charging
+                                 else f"Battery {battery}"),
                 "link": link_text,
                 "link_ok": wired or link == 2,
                 "wired": wired,
             }
 
-        values = self.with_device(read, "device synced")
+        values = self.with_device(read, None if quiet else "device synced")
         if not values:
             return
+        was_online = self._link_ok
+        self._link_ok = values["link_ok"]
         self._path = values["path"]
         self._firmware = values["firmware"]
         self._version = values["version"]
         self._battery = values["battery"]
         self.side_fw.set_text("firmware " + values["firmware"])
         self.side_ver.set_text("version " + values["version"])
-        self.battery_chip.set_text("Battery " + values["battery"])
+        self.battery_chip.set_text(values["battery_chip"])
         self.link_chip.set_text(values["link"])
         self.side_status.set_text(
             "● wired" if values["wired"] else
@@ -364,6 +376,9 @@ class Window(Gtk.ApplicationWindow):
             self.info_labels["firmware"].set_text(values["firmware"])
             self.info_labels["version"].set_text(values["version"])
             self.info_labels["battery"].set_text(values["battery"])
+        if was_online is False and values["link_ok"]:
+            self.refresh_config()
+            self.refresh_keys()
 
     # ---- key remapping page ------------------------------------------------
 

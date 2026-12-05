@@ -164,9 +164,11 @@ tab bar, and dark cards.
   hibernate/never-sleep, sensor toggles (line correction, waveform control,
   motion sync), eSports mode and LOD. Changes apply automatically (debounced).
 - **Others** – device summary and the macro list (add/edit/delete/upload).
+- **Status** – battery and link are polled every 3 s. While charging the chip
+  shows `Charging` (steady red LED) instead of a percentage, matching the
+  vendor UI and the mouse manual.
 
-Requires PyGObject/GTK4 and python-cairo (`python-gobject`, `gtk4`,
-`python-cairo` on Arch).
+Requires PyGObject/GTK4 (`python-gobject`, `gtk4` on Arch).
 
 ### Macros
 
