@@ -8,7 +8,7 @@ url="https://github.com/xcvbn13/aj199-max-carbon-fiber-linux"
 license=('MIT')
 depends=('python' 'python-gobject' 'gtk4')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('d295ba1f937ea4935df3e650f8c46f0d014fd665b861e8a78ade47984b99ae0c')
 
 package() {
     cd "$pkgname-$pkgver"
