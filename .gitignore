@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+macros.json
+PKGBUILD.bak
+*.pkg.tar.zst
+*.pkg.tar.xz
+src/
+pkg/
