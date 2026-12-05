@@ -6,3 +6,4 @@ PKGBUILD.bak
 *.pkg.tar.xz
 src/
 pkg/
+*.tar.gz
