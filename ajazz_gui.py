@@ -96,6 +96,31 @@ button:hover { background: #362c49; }
 entry, dropdown, spinbutton { background: #332a44; color: #e9e6f2;
     border-radius: 8px; border: 1px solid #463a5c; }
 entry:focus, dropdown:focus, spinbutton:focus { border-color: #ff5a1f; }
+dropdown > button, dropdown > button > box { background: #332a44;
+    color: #e9e6f2; box-shadow: none; }
+dropdown > button:hover { background: #3a2f4d; }
+dropdown > button > label { color: #e9e6f2; }
+dropdown > button label { background: transparent; color: #e9e6f2; }
+dropdown > button:checked, dropdown > button:checked:hover,
+dropdown > button:checked:backdrop { background: #3a2f4d; color: #e9e6f2;
+    box-shadow: none; }
+dropdown > button:checked label,
+dropdown > button:checked:backdrop label { background: transparent;
+    color: #e9e6f2; }
+popover, popover.background { background: transparent; }
+popover > contents { background: #2a2338; color: #e9e6f2;
+    border: 1px solid #463a5c; border-radius: 10px; }
+popover listview, popover list { background: #2a2338; color: #e9e6f2; }
+popover listview > row, popover list > row { background: transparent;
+    color: #e9e6f2; padding: 7px 10px; }
+popover listview > row:hover, popover list > row:hover { background: #362c49; }
+popover listview > row:selected, popover list > row:selected {
+    background: #ff5a1f; color: #1b1526; }
+popover listview > row:selected label, popover list > row:selected label {
+    color: #1b1526; }
+popover entry, popover entry > text { background: #332a44; color: #e9e6f2;
+    border-radius: 6px; }
+popover entry image { color: #a29cb3; }
 switch:checked { background-color: #ff5a1f; }
 scale > trough > highlight { background-color: #ff5a1f; }
 scale > trough > slider { background-color: #ffffff; }
