@@ -101,7 +101,7 @@ left click and button 5 is the fixed DPI button.
 
 ```sh
 # from a published AUR package
-yay -S ajazz-aj199-max
+yay -S aj199-max-carbon-fiber-linux
 
 # or build the PKGBUILD in this repo
 makepkg -si

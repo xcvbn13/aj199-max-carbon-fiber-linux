@@ -1,6 +1,6 @@
-# Maintainer: xcvbn13 <imamyabunaiya13@gmail.com>
-pkgname=ajazz-aj199-max
-pkgver=0.1.0
+# Maintainer: WoWo-kun <imamyabunaiya13@gmail.com>
+pkgname=aj199-max-carbon-fiber-linux
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="GTK4 configurator for the AJAZZ AJ199 Max Carbon Fiber mouse"
 arch=('any')
