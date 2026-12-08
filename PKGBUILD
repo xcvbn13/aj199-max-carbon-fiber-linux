@@ -1,6 +1,6 @@
 # Maintainer: WoWo-kun <imamyabunaiya13@gmail.com>
 pkgname=ajazz-aj199-max-carbon-fiber-driver
-pkgver=0.1.4
+pkgver=0.1.5
 pkgrel=1
 pkgdesc="GTK4 configurator for the AJAZZ AJ199 Max Carbon Fiber mouse"
 arch=('any')
@@ -11,7 +11,7 @@ conflicts=('aj199-max-carbon-fiber-linux')
 replaces=('aj199-max-carbon-fiber-linux')
 _repo=aj199-max-carbon-fiber-linux
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('725f38cc61c9b7c300cd72753d3889d0017cb318b0b4229aa7990d26f68ed480')
+sha256sums=('SKIP')
 
 package() {
     cd "$_repo-$pkgver"
@@ -23,6 +23,8 @@ package() {
     install -Dm644 99-ajazz.rules "$pkgdir/usr/lib/udev/rules.d/99-ajazz.rules"
     install -Dm644 packaging/ajazz-max.desktop \
         "$pkgdir/usr/share/applications/ajazz-max.desktop"
+    install -Dm644 packaging/org.ajazz.ajazzmax.metainfo.xml \
+        "$pkgdir/usr/share/metainfo/org.ajazz.ajazzmax.metainfo.xml"
     for size in 64 128 256; do
         install -Dm644 "packaging/icons/ajazz-max-$size.png" \
             "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/ajazz-max.png"

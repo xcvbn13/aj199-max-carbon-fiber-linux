@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.ajazz.ajazzmax</id>
+  <pkgname>ajazz-aj199-max-carbon-fiber-driver</pkgname>
+  <launchable type="desktop-id">ajazz-max.desktop</launchable>
+  <name>AJAZZ AJ199 MAX Carbon Fiber Driver</name>
+  <summary>Configure buttons, DPI, performance and macros on the AJAZZ AJ199 Max Carbon Fiber</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <developer id="org.ajazz">
+    <name>WoWo-kun</name>
+  </developer>
+  <description>
+    <p>
+      Native Linux driver for the AJAZZ AJ199 Max Carbon Fiber mouse. It talks to
+      the mouse firmware directly over hidraw, without the vendor web tool.
+    </p>
+    <p>
+      Remap the right, middle, backward and forward buttons, edit the six DPI
+      profiles, set polling rate, debounce, sensor options and light mode, and
+      manage macros. Settings are written to the mouse and polled live.
+    </p>
+  </description>
+  <categories>
+    <category>Settings</category>
+    <category>HardwareSettings</category>
+  </categories>
+  <keywords>
+    <keyword>ajazz</keyword>
+    <keyword>mouse</keyword>
+    <keyword>hid</keyword>
+    <keyword>dpi</keyword>
+    <keyword>macro</keyword>
+  </keywords>
+  <icon type="stock">ajazz-max</icon>
+  <url type="homepage">https://github.com/xcvbn13/aj199-max-carbon-fiber-linux</url>
+  <url type="bugtracker">https://github.com/xcvbn13/aj199-max-carbon-fiber-linux/issues</url>
+  <releases>
+    <release version="0.1.5" date="2026-12-09"/>
+  </releases>
+</component>
