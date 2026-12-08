@@ -12,7 +12,7 @@ conflicts=('aj199-max-carbon-fiber-linux')
 replaces=('aj199-max-carbon-fiber-linux')
 _repo=aj199-max-carbon-fiber-linux
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('28f6057487298bfce0d8cef42bbb3dc88275a1038a0039177da77560be40e580')
 
 post_install() {
     # The Arch appstream hook ignores /usr/share/metainfo, so refresh it here;
