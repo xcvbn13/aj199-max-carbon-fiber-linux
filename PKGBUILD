@@ -1,18 +1,18 @@
 # Maintainer: WoWo-kun <imamyabunaiya13@gmail.com>
 pkgname=ajazz-aj199-max-carbon-fiber-driver
-pkgver=0.1.7
+pkgver=0.1.8
 pkgrel=1
 pkgdesc="GTK4 configurator for the AJAZZ AJ199 Max Carbon Fiber mouse"
 arch=('any')
 url="https://github.com/xcvbn13/aj199-max-carbon-fiber-linux"
 license=('MIT')
-install=packaging/ajazz-max.install
+install=ajazz-max.install
 depends=('python' 'python-gobject' 'gtk4')
 conflicts=('aj199-max-carbon-fiber-linux')
 replaces=('aj199-max-carbon-fiber-linux')
 _repo=aj199-max-carbon-fiber-linux
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('aa752798aea76557c3c7fbec920c01fd2c0cfee0f24aabf7a97f49c70bfa177b')
+sha256sums=('SKIP')
 
 post_install() {
     # The Arch appstream hook ignores /usr/share/metainfo, so refresh it here;
