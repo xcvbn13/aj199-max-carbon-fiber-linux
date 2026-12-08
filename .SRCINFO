@@ -11,6 +11,6 @@ pkgbase = ajazz-aj199-max-carbon-fiber-driver
 	conflicts = aj199-max-carbon-fiber-linux
 	replaces = aj199-max-carbon-fiber-linux
 	source = ajazz-aj199-max-carbon-fiber-driver-0.1.6.tar.gz::https://github.com/xcvbn13/aj199-max-carbon-fiber-linux/archive/refs/tags/v0.1.6.tar.gz
-	sha256sums = SKIP
+	sha256sums = 853ba3ff38e18c4eb8d2a034562a3ada5578eb787f049d6e510ac85b54c3daaa
 
 pkgname = ajazz-aj199-max-carbon-fiber-driver
