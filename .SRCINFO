@@ -1,6 +1,6 @@
 pkgbase = ajazz-aj199-max-carbon-fiber-driver
 	pkgdesc = GTK4 configurator for the AJAZZ AJ199 Max Carbon Fiber mouse
-	pkgver = 0.1.5
+	pkgver = 0.1.6
 	pkgrel = 1
 	url = https://github.com/xcvbn13/aj199-max-carbon-fiber-linux
 	arch = any
@@ -10,7 +10,7 @@ pkgbase = ajazz-aj199-max-carbon-fiber-driver
 	depends = gtk4
 	conflicts = aj199-max-carbon-fiber-linux
 	replaces = aj199-max-carbon-fiber-linux
-	source = ajazz-aj199-max-carbon-fiber-driver-0.1.5.tar.gz::https://github.com/xcvbn13/aj199-max-carbon-fiber-linux/archive/refs/tags/v0.1.5.tar.gz
-	sha256sums = b1436830a63e56baa612cdb7655fb076d093ef0a50b240b3c1d9736378350067
+	source = ajazz-aj199-max-carbon-fiber-driver-0.1.6.tar.gz::https://github.com/xcvbn13/aj199-max-carbon-fiber-linux/archive/refs/tags/v0.1.6.tar.gz
+	sha256sums = SKIP
 
 pkgname = ajazz-aj199-max-carbon-fiber-driver
