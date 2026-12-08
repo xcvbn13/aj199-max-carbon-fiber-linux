@@ -206,7 +206,8 @@ class MacroDialog(Gtk.Window):
 
 class Window(Gtk.ApplicationWindow):
     def __init__(self, app):
-        super().__init__(application=app, title="AJAZZ Mouse MAX")
+        super().__init__(
+            application=app, title="AJAZZ AJ199 MAX Carbon Fiber Driver")
         self.set_default_size(1040, 720)
         self.macros = ajazz.load_macros(MACRO_FILE)
         self.cfg = None

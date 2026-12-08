@@ -1,4 +1,4 @@
-# AJ199 Max Carbon Fiber — Linux control
+# AJAZZ AJ199 MAX Carbon Fiber Driver
 
 Native Linux utility for the AJAZZ AJ199 Max Carbon Fiber mouse, reconstructed
 from the vendor WebHID app at <https://ajazz.yjx2012.com/>.
@@ -101,7 +101,7 @@ left click and button 5 is the fixed DPI button.
 
 ```sh
 # from a published AUR package
-yay -S aj199-max-carbon-fiber-linux
+yay -S ajazz-aj199-max-carbon-fiber-driver
 
 # or build the PKGBUILD in this repo
 makepkg -si
@@ -110,6 +110,10 @@ makepkg -si
 Installs `ajazz-max` (GUI), `ajazz-max-cli` (protocol tool), a desktop entry,
 the icon and the udev rule. Run `ajazz-max` from the app menu or terminal.
 Macros are stored in `~/.config/ajazz-max/macros.json`.
+
+The package declares `replaces`/`conflicts` on the old
+`aj199-max-carbon-fiber-linux` package, so upgrading removes the old name
+automatically.
 
 ## Usage
 

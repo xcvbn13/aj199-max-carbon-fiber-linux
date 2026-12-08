@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=AJAZZ AJ199 Max
-GenericName=Mouse Configurator
-Comment=Configure buttons, DPI, performance and macros on the AJAZZ AJ199 Max
+Name=AJAZZ AJ199 MAX Carbon Fiber Driver
+GenericName=Mouse Driver
+Comment=Configure buttons, DPI, performance and macros on the AJAZZ AJ199 Max Carbon Fiber
 Exec=ajazz-max
 Icon=ajazz-max
 Terminal=false
