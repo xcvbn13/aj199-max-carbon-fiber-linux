@@ -11,7 +11,7 @@ conflicts=('aj199-max-carbon-fiber-linux')
 replaces=('aj199-max-carbon-fiber-linux')
 _repo=aj199-max-carbon-fiber-linux
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')
+sha256sums=('725f38cc61c9b7c300cd72753d3889d0017cb318b0b4229aa7990d26f68ed480')
 
 package() {
     cd "$_repo-$pkgver"
